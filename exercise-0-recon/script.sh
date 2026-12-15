@@ -23,8 +23,10 @@ echo " "
 
 echo "[*] --- Distribution och version ---"
 # [operations] or ((operations))
-if [ -f /etc/os-release]; then  #if file exists
+if [ -f /etc/os-release ]; then  #if file exists
 	cat /etc/os-release #run command
+elif [ -f /etc/lsb-release ]; then #tests for old Ubuntu
+	cat /etc/lsb-release
 else
 	cat /etc/issue
 fi
@@ -73,4 +75,3 @@ echo " "
 echo "[*] --- Öppna portar ---" #open ports
 ss -tuln
 echo " "
-
