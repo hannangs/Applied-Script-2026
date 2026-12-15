@@ -5,51 +5,72 @@ echo "                    SYSTEMINFO - LINUX                    "
 echo "=========================================================="
 echo " "
 
-echo "[*] --- Nuvarande användare ---"
+echo "[*] --- Nuvarande användare ---" #prints current user
 echo "$USER"
 echo " "
 
-echo "[*] --- Alla användare med aktiv shell ---"
-cat /etc/passwd | grep "sh$"
+echo "[*] --- Alla användare med aktiv shell ---" #accounts with shell
+cat /etc/passwd | grep "sh$" # all users || get users ending with sh
 echo " "
 
-echo "[*] --- Mitt användar-ID och grupper ---"
+echo "[*] --- Mitt användar-ID och grupper ---" #my user ID
 id
 echo " "
 
-echo "[*] --- Information om OS, kernel, arkitektur ---"
-uname -a
+echo "[*] --- Information om OS, kernel, arkitektur ---" #All info 
+uname -a #display name of OS, -a = prints all information
 echo " "
 
 echo "[*] --- Distribution och version ---"
-cat /etc/os-release
+# [operations] or ((operations))
+if [ -f /etc/os-release]; then  #if file exists
+	cat /etc/os-release #run command
+else
+	cat /etc/issue
+fi
+
 echo " "
 
 echo "[*] --- Sudo-version ---"
+# sudo = root
+# -V = version only
+# > send the file to ....
+# 2> send error to ..... 
+# 2>&1 send to same space as normal output
+# 2>/dev/null send error message to trash can 
+# | sends result to next command
 sudo -V 2>/dev/null | grep "Sudo ver"
 echo " "
 
 echo "[*] --- Visar CPU-modell ---"
-lscpu | grep "Model name"
+if command -v lscpu > /dev/null; then #ask shell if file exist and where, and throw away answer
+	lscpu | grep "Model name"
+else
+	grep "model name" /proc/cpuinfo
+fi
+
 echo " "
 
-echo "[*] --- Visar tillgänglig RAM ---"
-free -h
+echo "[*] --- Visar tillgänglig RAM ---" #available RAM
+# || = if it fails....
+# && and then ....
+free -h 2>/dev/null || free -m
+
 echo " "
 
-echo "[*] --- Visar disk och utrymme ---"
+echo "[*] --- Visar disk och utrymme ---" #available disk space
 df -h
 echo " "
 
-echo "[*] --- Visar ARP cache ---"
+echo "[*] --- Visar ARP cache ---" #arp cashe
 arp -a
 echo " "
 
-echo "[*] --- Nätverksgränssnitt och IP-adresser ---"
+echo "[*] --- Nätverksgränssnitt och IP-adresser ---" #networkinterface + ip addresses
 ifconfig
 echo " "
 
-echo "[*] --- Öppna portar ---"
+echo "[*] --- Öppna portar ---" #open ports
 ss -tuln
 echo " "
 
