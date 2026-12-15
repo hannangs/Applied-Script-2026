@@ -10,7 +10,7 @@ echo "$USER"
 echo " "
 
 echo "[*] --- Alla användare med aktiv shell ---" #accounts with shell
-cat /etc/passwd | grep "sh$" # all users || get users ending with sh
+cat /etc/passwd | grep "sh$" # all users | get users ending with sh (accounts with a login shell)
 echo " "
 
 echo "[*] --- Mitt användar-ID och grupper ---" #my user ID
@@ -34,9 +34,9 @@ fi
 echo " "
 
 echo "[*] --- Sudo-version ---"
-# sudo = root
+# sudo = run commands as root
 # -V = version only
-# > send the file to ....
+# > sends output to a file
 # 2> send error to ..... 
 # 2>&1 send to same space as normal output
 # 2>/dev/null send error message to trash can 
@@ -45,7 +45,7 @@ sudo -V 2>/dev/null | grep "Sudo ver"
 echo " "
 
 echo "[*] --- Visar CPU-modell ---"
-if command -v lscpu > /dev/null; then #ask shell if file exist and where, and throw away answer
+if command -v lscpu > /dev/null; then #ask shell if command exist and where, and throw away answer
 	lscpu | grep "Model name"
 else
 	grep "model name" /proc/cpuinfo
@@ -64,7 +64,7 @@ echo "[*] --- Visar disk och utrymme ---" #available disk space
 df -h
 echo " "
 
-echo "[*] --- Visar ARP cache ---" #arp cashe
+echo "[*] --- Visar ARP cache ---" #arp cache
 arp -a
 echo " "
 
