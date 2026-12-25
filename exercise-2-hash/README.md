@@ -44,3 +44,9 @@ The required `pwned.png` comes from the partner exchange: a classmate forks this
 cracks `my_passwords.txt`, and sends the screenshot back via Pull Request.
 
 <!-- Add after the exchange: ![Pwned - partner cracked all 10 hashes](pwned.png) -->
+
+## Resultat
+
+![Pwned - alla 10 hashes knäckta](pwned.png)
+
+Alla passwords hashes cracked in under 25 minuter! Try harder next time.
